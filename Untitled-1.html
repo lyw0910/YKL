@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东莞市优客隆五金塑胶制品有限公司 - 专业挤出类产品研发生产厂家</title>
+    
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 引入图片轮播库的CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+
+    <style>
+        /* --- 全局样式 --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* --- 导航栏样式 --- */
+        .header {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #3498db;
+        }
+        /* --- 横幅样式 --- */
+        .banner {
+            background-color: #3498db;
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .banner p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        /* --- 关于我们样式 --- */
+        .about {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        .section-title {
+            font-size: 28px;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #3498db;
+            margin: 15px auto;
+        }
+        .about-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-text {
+            flex: 1;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        .about-img {
+            flex: 1;
+            text-align: center;
+        }
+        .about-img img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        /* --- 产品中心样式 --- */
+        .products {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        .product-categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .category-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+        .category-card h3 {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .category-card h3 i {
+            color: #3498db;
+        }
+        .category-card p {
+            line-height: 1.6;
+            font-size: 15px;
+            color: #666;
+        }
+
+        /* --- 产品展示样式 (动态效果优化) --- */
+        .product-gallery {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        .gallery-item {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-item p {
+            padding: 15px;
+            text-align: center;
+            font-size: 15px;
+            color: #333;
+            background-color: #fff;
+        }
+        
+        /* --- 图片轮播容器样式 --- */
+        .carousel-container {
+            margin-top: 60px;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.08);
+        }
+        .carousel-container h3 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            font-size: 22px;
+        }
+        .carousel-item {
+            text-align: center;
+            padding: 10px;
+        }
+        .carousel-item img {
+            max-width: 100%;
+            height: auto;
+            max-height: 400px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .carousel-item p {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        /* --- 联系我们样式 --- */
+        .contact {
+            padding: 80px 0;
+            background-color: #2c3e50;
+            color: #fff;
+        }
+        .contact-content {
+            display: flex;
+            gap: 60px;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-info h3 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #3498db;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        .info-item i {
+            font-size: 20px;
+            color: #3498db;
+        }
+        .info-item a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .info-item a:hover {
+            color: #3498db;
+        }
+        .qrcode {
+            flex: 1;
+            text-align: center;
+        }
+        .qrcode img {
+            max-width: 200px;
+            border: 5px solid #fff;
+            border-radius: 8px;
+        }
+        .qrcode p {
+            margin-top: 15px;
+            font-size: 15px;
+        }
+        /* --- 页脚样式 --- */
+        .footer {
+            background-color: #1a252f;
+            color: #fff;
+            padding: 30px 0;
+            text-align: center;
+        }
+        .footer p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* --- 响应式样式 --- */
+        @media (max-width: 1200px) {
+            .container {
+                width: 95%;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+            }
+            .banner h1 {
+                font-size: 28px;
+            }
+            .about-content {
+                flex-direction: column;
+            }
+            .product-categories {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="container nav">
+            <div class="logo">东莞市优客隆五金塑胶制品有限公司</div>
+            <div class="nav-links">
+                <a href="#home"><i class="fa-solid fa-house"></i> 首页</a>
+                <a href="#about"><i class="fa-solid fa-circle-info"></i> 关于我们</a>
+                <a href="#product-center"><i class="fa-solid fa-boxes-stacked"></i> 产品中心</a>
+                <a href="#product-gallery"><i class="fa-solid fa-images"></i> 产品展示</a>
+                <a href="#contact"><i class="fa-solid fa-phone"></i> 联系我们</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 横幅 -->
+    <section id="home" class="banner">
+        <div class="container">
+            <h1>东莞市优客隆五金塑胶制品有限公司</h1>
+            <p>集研发、生产、销售于一体的民营生产型企业，专业生产挤出类产品，品质保障、价格低廉、货期准、售后服务及时</p>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">关于我们</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>东莞市优客隆五金塑胶制品有限公司是一家集研发、生产、销售于一体的民营生产型企业，专业生产挤出类产品，拥有十多年生产经验与国内外技术先进的塑胶挤出生产线。公司位于广东省东莞市横沥镇村尾村振兴二路3号1号楼二楼。</p>
+                    <p>2012年，公司投入专项资金研发生产LED日光灯PC罩产品，组建专业研发小组，为客户提供结构件设计开发建议、新开模具、产品生产一条龙服务。LED节能灯PC原料均来源于日本帝人公司，产品通过UL认证和SGS证明，具备抗UV防老化、高透光率、高照度等性能。</p>
+                    <p>2024年6月，公司拓展医疗领域，配备10万级别无尘车间、挤出车间及组装车间，研发生产输氧面罩、鼻氧管、五金精密配件等医疗相关产品。</p>
+                    <p>公司秉持“降低成本，保证质量，讲究信誉，交货及时”的经营宗旨，以诚信为先、服务至上，致力于成为客户理想的供应商。</p>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1551244072-5d12893278ab?q=80&w=1000&auto=format&fit=crop" alt="公司生产车间">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品中心 -->
+    <section id="product-center" class="products">
+        <div class="container">
+            <h2 class="section-title">产品中心</h2>
+            <div class="product-categories">
+                <div class="category-card"><h3><i class="fa-solid fa-plastic-bottle"></i> 塑胶挤出系列</h3><p>涵盖PVC异型材、通讯管、封边条、异型管等；ABS异型材、条、边条等；PE管、PP异型材；亚克力灯罩、棒、透镜等；HIPS异型材、管等各类塑胶挤出制品</p></div>
+                <div class="category-card"><h3><i class="fa-solid fa-lightbulb"></i> LED相关产品</h3><p>LED日光灯PC罩，采用日本帝人公司原料，通过UL认证和SGS证明，抗UV防老化、高透光率、高照度，适配LED节能灯市场各类需求</p></div>
+                <div class="category-card"><h3><i class="fa-solid fa-stretcher"></i> 医疗领域产品</h3><p>输氧面罩、鼻氧管、五金精密配件、塑胶配件、微创手柄等；PEEK、PC、PCTG等材质单腔管、多腔管；老鼠尾巴变径管（动物胚胎移植管）</p></div>
+                <div class="category-card"><h3><i class="fa-solid fa-lamp"></i> 照明行业产品</h3><p>高端蘑菇台灯照系列、智能感应模组系列、条形灯套件、柔性异形结构硅胶产品、TPU进口材料定制照明产品等</p></div>
+                <div class="category-card"><h3><i class="fa-solid fa-microchip"></i> 光学类产品</h3><p>PMMA、PC板材和透镜注塑类产品，包括线条灯透镜等，光学性能优异，适用于各类光学设备及照明产品</p></div>
+                <div class="category-card"><h3><i class="fa-solid fa-screwdriver-wrench"></i> 螺丝弹簧五金类</h3><p>沉头自攻螺丝、圆头带垫自攻螺丝、杯头内六角自攻螺丝、六角螺母、尼龙平垫、尼龙柱等多种规格五金配件</p></div>
+                <div class="category-card"><h3><i class="fa-solid fa-shield-halved"></i> 绝缘辅材类</h3><p>PVC热缩管、EVA热缩管、间隔柱系列，适用于电子、电力等行业的绝缘防护需求</p></div>
+                <div class="category-card"><h3><i class="fa-solid fa-bolt"></i> 电力周边产品</h3><p>冷缩管、电缆护套、支撑管等，具备耐高温、耐高低压等性能，为电力设备提供可靠保障</p></div>
+                <div class="category-card"><h3><i class="fa-solid fa-house-chimney-user"></i> 运动及居家民用产品</h3><p>手柄、握把、机器人配件、厨具配件等，适配运动、居家等多种民用场景</p></div>
+                <div class="category-card"><h3><i class="fa-solid fa-gem"></i> 高端定制系列</h3><p>高端医美行业套件（注塑产品）、高端智能感应模组系列（明装式、嵌入式、壁装式）、异形挤出工艺宠物房屋套件模具等</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品展示 (新增轮播和优化卡片效果) -->
+    <section id="product-gallery" class="product-gallery">
+        <div class="container">
+            <h2 class="section-title">产品展示</h2>
+
+            <!-- 产品轮播 -->
+            <div class="carousel-container">
+                <h3>精选产品轮播</h3>
+                <div class="product-carousel">
+                    <div class="carousel-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\医美.png" alt="高端医美行业套件"><p>高端医美行业套件（注塑产品）</p></div>
+                    <div class="carousel-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\蘑菇台灯.png" alt="高端蘑菇台灯照系列"><p>高端蘑菇台灯照系列（表面无痕喷油处理）</p></div>
+                    <div class="carousel-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\高端智能感应灯.png" alt="高端智能感应模组系列"><p>高端智能感应模组系列（明装式/嵌入式）</p></div>
+                    <div class="carousel-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\条形灯.png" alt="条形灯套件"><p>照明行业条形灯套件（PMMA磨砂/PC材质）</p></div>
+                    <div class="carousel-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\医疗.png" alt="医疗多腔管系列"><p>医疗多腔管系列（PEEK/PC/PCTG材质）</p></div>
+                </div>
+            </div>
+
+            <!-- 产品网格 -->
+            <div class="gallery-grid">
+                <!-- 光学亚克力系列 -->
+                <div class="gallery-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\光学亚克力系列\1.png" alt="光学亚克力1"><p>光学亚克力系列产品</p></div>
+                <div class="gallery-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\光学亚克力系列\2.png" alt="光学亚克力2"><p>光学亚克力系列产品</p></div>
+                <div class="gallery-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\光学亚克力系列\3.png" alt="光学亚克力3"><p>光学亚克力系列产品</p></div>
+                <!-- 螺丝弹簧五金类 -->
+                <div class="gallery-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\五金系列\1.png" alt="五金类1"><p>螺丝弹簧五金类（自攻螺丝系列）</p></div>
+                <div class="gallery-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\五金系列\2.png" alt="五金类2"><p>螺丝弹簧五金类（螺母/垫片/尼龙柱系列）</p></div>
+                <div class="gallery-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\五金系列\3.png" alt="五金类3"><p>螺丝弹簧五金类（高强度五金配件）</p></div>
+                <!-- 医疗塑胶精密类 -->
+                <div class="gallery-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\医疗精密\1.png" alt="医疗塑胶1"><p>医疗塑胶精密类产品（挤出/异形加工定制）</p></div>
+                <div class="gallery-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\医疗精密\2.png" alt="医疗塑胶2"><p>医疗多腔管系列（PEEK/PC/PCTG材质）</p></div>
+                <div class="gallery-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\医疗精密\3.png" alt="医疗塑胶3"><p>老鼠尾巴变径管（动物胚胎移植管）</p></div>
+                <!-- 照明行业柔性硅胶产品 -->
+                <div class="gallery-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\照明发光\2.png" alt="柔性硅胶产品1"><p>照明行业柔性异形结构硅胶产品（正发光）</p></div>
+                <div class="gallery-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\照明发光\1.png" alt="柔性硅胶产品2"><p>照明行业柔性异形结构硅胶产品（弧面侧发光）</p></div>
+                <!-- 绝缘辅材类 -->
+                <div class="gallery-item"><img src="C:\Users\Administrator\Desktop\公司网站\imge\照明发光\PVC.png" alt="绝缘辅材1"><p>绝缘辅材类（PVC热缩管）</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">联系我们</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>合作洽谈</h3>
+                    <div class="info-item"><i class="fa-solid fa-user"></i><span>联系人：彭丽红</span></div>
+                    <div class="info-item"><i class="fa-solid fa-phone"></i><span>联系电话：<a href="tel:13725780198">13725780198</a> / <a href="tel:13423445913">13423445913</a>（微信同号）</span></div>
+                    <div class="info-item"><i class="fa-solid fa-envelope"></i><span>邮箱：<a href="mailto:PLH0910@163.COM">PLH0910@163.COM</a></span></div>
+                    <div class="info-item"><i class="fa-solid fa-location-dot"></i><span>公司地址：广东省东莞市横沥镇村尾村振兴二路3号1号楼二楼</span></div>
+                    <div class="info-item"><i class="fa-solid fa-quote-left"></i><span>经营宗旨：降低成本，保证质量，讲究信誉，交货及时</span></div>
+                </div>
+                <div class="qrcode">
+                    <img src="C:\Users\Administrator\Desktop\公司网站\imge\微信二维码.png" alt="微信二维码">
+                    <p>扫一扫添加微信，洽谈合作</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 东莞市优客隆五金塑胶制品有限公司 版权所有 | 专业挤出类产品研发生产厂家</p>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <script>
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                const backToTop = document.createElement('button');
+                backToTop.className = 'back-to-top';
+                backToTop.style.position = 'fixed';
+                backToTop.style.bottom = '30px';
+                backToTop.style.right = '30px';
+                backToTop.style.width = '40px';
+                backToTop.style.height = '40px';
+                backToTop.style.borderRadius = '50%';
+                backToTop.style.backgroundColor = '#3498db';
+                backToTop.style.color = '#fff';
+                backToTop.style.border = 'none';
+                backToTop.style.cursor = 'pointer';
+                backToTop.style.fontSize = '20px';
+                backToTop.style.display = 'flex';
+                backToTop.style.alignItems = 'center';
+                backToTop.style.justifyContent = 'center';
+                backToTop.style.boxShadow = '0 0 10px rgba(0,0,0,0.2)';
+                backToTop.style.zIndex = '999';
+                backToTop.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+                backToTop.onclick = function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                };
+                if (!document.querySelector('.back-to-top')) {
+                    document.body.appendChild(backToTop);
+                }
+            } else {
+                const backToTop = document.querySelector('.back-to-top');
+                if (backToTop) {
+                    document.body.removeChild(backToTop);
+                }
+            }
+        });
+    </script>
+
+    <!-- 引入jQuery和图片轮播库的JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+    <!-- 初始化图片轮播 -->
+    <script>
+        $(document).ready(function(){
+            $('.product-carousel').slick({
+                dots: true,          // 显示底部导航点
+                infinite: true,      // 无限循环
+                speed: 500,          // 切换速度（毫秒）
+                fade: true,          // 淡入淡出效果
+                cssEase: 'linear',   // 动画曲线
+                autoplay: true,      // 自动播放
+                autoplaySpeed: 4000, // 自动播放间隔（毫秒）
+                arrows: true,        // 显示左右箭头
+                responsive: [
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            arrows: false
+                        }
+                    }
+                ]
+            });
+        });
+    </script>
+</body>
+</html>
